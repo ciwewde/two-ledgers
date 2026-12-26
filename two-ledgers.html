@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; connect-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; object-src 'none'; base-uri 'none'; frame-src 'none'; worker-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>两单之间 · 粘贴版</title>
+<style>
+:root{--paper:#f6f7f3;--bg:#fff;--ink:#142c27;--gray:#61716e;--line:#dce4df;--pine:#0c483f;--green:#126653;--mint:#d9f596;--rust:#a54427;--numerals:"SF Pro Display","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}html{min-width:320px}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;transition:background .15s,border-color .15s;border:1px solid transparent;background:transparent;border-radius:9px;padding:8px 14px;line-height:1.4;font-weight:550}button:disabled{opacity:.44;cursor:default}button:focus-visible,input:focus,textarea:focus,select:focus,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid #49a992;outline-offset:2px}button:hover:enabled{background:#e6eee8}button svg{width:17px;height:17px;vertical-align:-3px;margin-right:5px}label{display:block}b,strong{font-weight:650}h1,h2,h3,p{margin:0}h1{font-size:30px;line-height:1.2;letter-spacing:-.04em;font-weight:710}h2{font-size:19px}h3{font-size:15px}small,.muted{font-size:13px;color:var(--gray)}[hidden]{display:none!important}.num{font-family:var(--numerals);letter-spacing:0}
+.wrap{width:min(1160px,calc(100% - 64px));margin:auto}header{background:var(--bg);border-bottom:1px solid var(--line)}
+.row,.between,.brand,.actions,.secure,.titlegroup,.tabs,.search,.totals,.modalhead,.cardhead,.footline{display:flex;align-items:center}
+.between,.modalhead,.cardhead,.footline{justify-content:space-between;gap:14px}.brand{gap:11px;font-size:18px;font-weight:730;letter-spacing:-.04em}.logo{width:33px;height:33px}.mast{min-height:67px}
+.toplabel{margin:0 0 0 18px;padding-left:17px;border-left:1px solid var(--line);font-size:13px;color:var(--gray);letter-spacing:.02em;font-weight:450}
+.actions{gap:10px;flex-wrap:wrap}.secure{gap:6px;font-size:13px;color:#386052}.secure svg{width:16px;height:16px}
+.primary{background:var(--pine);color:white;padding:10px 17px}.primary:hover:enabled{background:#146552}.stroke{background:white;border-color:#cddad3;padding:10px 16px}.ghost{color:var(--gray);padding:7px 9px}
+.titlebar{margin:29px auto 22px;align-items:center;flex-wrap:wrap}.titlegroup{gap:12px}.demo{display:inline-flex;align-items:center;gap:6px;border:1px solid #ddd6be;color:#7d5b26;background:#fffaec;border-radius:50px;font-size:12px;padding:3px 10px}.demo:before,.key:before{content:"";height:6px;width:6px;border-radius:50%;background:#d7a64e}
+.titlebar p{margin-top:7px}.totals{background:white;border-radius:17px;border:1px solid var(--line);align-items:stretch;overflow:hidden;display:grid;grid-template-columns:1.18fr 1fr 1fr 1fr}
+.metric{padding:22px 24px;min-width:0;position:relative}.metric:nth-child(n+3):before{content:"";position:absolute;top:24px;bottom:24px;width:1px;background:var(--line);left:0}.metric label{color:var(--gray);font-size:13px;font-weight:540}.metric strong{font:620 clamp(25px,2.5vw,34px)/1.22 var(--numerals);letter-spacing:-.04em;display:block;margin:9px 0 6px;overflow-wrap:anywhere}.metric small{font-size:12px;display:block}.metric:first-child{background:var(--pine);color:#fff;isolation:isolate}.metric:first-child label,.metric:first-child small{color:#c8e3db}.metric:first-child strong{color:var(--mint);font-size:clamp(30px,2.75vw,38px)}
+.wave{position:absolute;right:-6px;bottom:-12px;width:40%;height:104%;opacity:.22;z-index:-1}
+.summary{display:flex;gap:16px;align-items:center;padding:15px 2px 19px;flex-wrap:wrap}.summary .rail{display:flex;height:7px;flex:1;overflow:hidden;border-radius:9px;gap:2px;background:#edf0e8}.rail span{border-radius:2px}.key{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--gray);white-space:nowrap}.key:before{background:var(--c);width:8px;height:8px}.key b{color:var(--ink);font:600 14px var(--numerals)}
+.panel{border:1px solid var(--line);border-radius:16px;background:white;overflow:hidden}.filters{padding:13px 21px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line)}.tabs{gap:19px;overflow-x:auto;scrollbar-width:thin}.tab{position:relative;border-radius:0;padding:11px 1px 17px;color:var(--gray);white-space:nowrap;font-weight:500}.tab.active{color:var(--pine);font-weight:650}.tab.active:after{content:"";position:absolute;bottom:0;height:3px;background:var(--green);left:0;right:0;border-radius:6px 6px 0 0}.tab i{font:500 12px var(--numerals);background:#eff2ef;padding:2px 6px;border-radius:6px;margin-left:6px}.tab.active i{background:#dbefe5}.search{gap:8px;color:var(--gray);margin-bottom:11px;flex-wrap:wrap}.search svg{width:16px;height:16px;margin-left:11px}.search label{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px}.search input{width:135px;border:0;outline:none;background:transparent;padding:7px;font-size:13px}.search label:focus-within{border-color:var(--green)}select{background:white;font-size:13px;border-radius:8px;padding:7px 8px;border:1px solid var(--line);max-width:100%}
+.tablebox{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}th,td{padding:13px 20px;border-bottom:1px solid #e9eeeb;font-size:14px}th{font-size:12px;font-weight:500;padding:10px 20px;color:var(--gray);background:#f8faf8}td{font-family:var(--numerals),"PingFang SC","Microsoft YaHei",sans-serif}td.id{font-weight:570;max-width:260px;overflow:hidden;text-overflow:ellipsis}td.num{text-align:right}th.num{text-align:right}td:last-child{text-align:right}tr.mainrow{cursor:pointer}tr.mainrow:hover,tr.selected{background:#f3f8f4}td button.more{display:inline-flex;align-items:center;gap:6px;padding:3px 6px;color:var(--green);font-size:13px}td button.more svg{margin:0;width:14px;height:14px}.up{transform:rotate(90deg)}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;border-radius:6px;padding:3px 8px;color:#6d5024;background:#f8efdc}.pill:before{content:'';background:currentColor;width:5px;height:5px;border-radius:5px}.pill.ok{background:#e8f4ed;color:#166c4c}.pill.short{background:#fff0eb;color:var(--rust)}.pill.extra{background:#f3ecff;color:#7855af}.pill.review{background:#fff0c7;color:#885617}.pill.left,.pill.right{background:#edf2f9;color:#476684}.negative{color:var(--rust)}.positive{color:#7250a1}.dash{color:#92a099}.statnote{color:#6c4e17;background:#fff9e9;padding:11px 21px;font-size:13px;display:flex;gap:9px;align-items:center}.statnote svg{flex:none;width:17px;height:17px}.statnote button{color:#6c4e17;font-size:13px;margin-left:auto;padding:2px;flex:none;text-decoration:underline;text-underline-offset:4px}
+.footline{flex-wrap:wrap;padding:12px 21px;font-size:12px;color:var(--gray)}.footline button{font-size:12px;padding:5px 10px}footer{color:var(--gray);font-size:12px;padding:15px 0 26px}.flatlink{font-size:12px;padding:4px 0;text-decoration:underline;text-underline-offset:3px}.footnotes{max-width:80ch}details{margin:12px 0}summary{cursor:pointer;font-weight:560}.inspect{white-space:normal;text-align:left!important;background:#f7faf7}.inspect p{margin:3px 0 12px}.rawcols{display:grid;grid-template-columns:1fr 1fr;gap:16px;min-width:560px}.rawcols>div{border:1px solid var(--line);border-radius:10px;padding:12px;background:white}.rawcols ul{list-style:none;margin:6px 0 0;padding:0;max-height:230px;overflow:auto}.rawcols li{display:flex;align-items:center;gap:13px;flex-wrap:wrap;padding:6px;border-top:1px solid #e5eae5;font-size:13px;overflow-wrap:anywhere}.rawcols li>strong{margin-left:auto}.bad{color:#944122}.empty{padding:50px 20px;text-align:center!important;color:var(--gray)}
+dialog{border:0;box-shadow:0 30px 90px #05281f36;padding:0;color:var(--ink);border-radius:18px;max-height:min(90vh,940px);width:min(900px,95vw);background:var(--paper)}dialog::backdrop{background:#0b26235c;backdrop-filter:blur(3px)}dialog>section{padding:22px 25px}.modalhead{margin-bottom:16px}.close{font-size:26px;line-height:1;padding:3px 9px;color:var(--gray)}.importers{display:grid;grid-template-columns:1fr 1fr;gap:15px}.importer{padding:16px;border:1px solid var(--line);background:white;min-width:0;border-radius:13px}.importer.activeFile{border-color:#42866b;background:#f7fff8}.cardhead{margin-bottom:12px}.importer textarea{border:1px dashed #bccbc5;border-radius:8px;display:block;resize:vertical;font-size:13px;padding:12px;width:100%;height:115px;background:#f9fbfa;line-height:1.65;white-space:pre;overflow:auto}.fieldlist{margin-top:9px}.fieldlist label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;margin:7px 0;color:var(--gray)}.fieldlist select{width:64%;color:var(--ink);min-width:0}.importer p{overflow-wrap:anywhere;font-size:12px;margin:8px 0;color:var(--gray)}.importer .bad{color:var(--rust)}.btnsmall{border-color:var(--line);padding:7px 11px;font-size:13px}.btnsmall svg{width:16px}.fieldlist samp{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#f3f6ed;padding:8px;font-size:12px;border-radius:7px}.modalfoot{margin-top:15px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.modalfoot p{max-width:68%;font-size:13px}.subnote{font-size:13px;color:var(--gray);margin-bottom:15px}.help{max-width:630px}.help h3{margin-top:17px}.help p{font-size:14px;margin-top:5px;color:#45605b}.help ul{padding-left:22px;margin:9px 0}.help li{padding:4px 0}.help .stroke{margin-top:16px}.help button+button{margin-left:10px}.badge{background:#e9f7ee;color:var(--green);border-radius:99px;padding:3px 9px;font-size:12px}
+@media(max-width:850px){.wrap{width:calc(100% - 34px)}.totals{grid-template-columns:1fr 1fr}.metric{padding:17px}.metric:nth-child(n+3){border-top:1px solid var(--line)}.metric:nth-child(3):before{display:none}.filters{gap:5px;padding-top:5px}.tabs{width:100%;border-bottom:1px solid var(--line)}.search{margin:4px 0 10px}.summary .rail{flex-basis:100%;order:1}.titlebar{margin:20px auto 16px}.importers{grid-template-columns:1fr}.toplabel{display:none}.mast .actions{gap:3px}.titlebar .actions{flex-wrap:nowrap}.summary{gap:10px 15px}.importer textarea{height:82px}.statnote{align-items:flex-start}.statnote button{align-self:center}.footnotes{flex-basis:100%}}
+@media(max-width:520px){.wrap{width:calc(100% - 24px)}.mast{min-height:57px}.secure{font-size:11px}.secure svg{display:none}.brand{font-size:17px;gap:7px}.logo{width:28px;height:28px}.mast .actions button{font-size:12px}.titlebar{gap:11px}h1{font-size:25px}.titlebar .actions{width:100%}.titlebar .actions button{flex:1;white-space:nowrap;font-size:13px}.metric{padding:14px 12px}.metric strong,.metric:first-child strong{font-size:23px}.metric small{font-size:11px}.metric label,.tab{font-size:12px}.summary{padding:12px 0;gap:9px 10px}.summary .key{font-size:11px;gap:4px}.filters{padding:3px 12px 0}.tabs{gap:17px}.tab i{padding:1px 4px;margin-left:4px}.statnote{padding:10px 13px;font-size:12px}.search{gap:6px;width:100%}.search label{flex:1}.search input{min-width:60px;width:100%}.search select{max-width:46%}.footline{padding:10px 12px}.modalfoot p{max-width:100%}dialog>section{padding:17px 13px}td,th{padding:11px 13px}tbody td:first-child,thead th:first-child{position:sticky;left:0;background:white;max-width:150px;box-shadow:1px 0 0 var(--line)}td.inspect{position:static!important}.between{gap:9px}.titlebar .muted{font-size:12px}footer .between{align-items:flex-start;flex-direction:column}.toplabel{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap between mast">
+    <div class="brand"><svg viewBox="0 0 40 40" class="logo" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#0c483f"/><path d="M8 11h13v5H8zm0 9h9v5H8z" fill="#fcfff8"/><path d="m17 26 5 5 11-17" fill="none" stroke="#d9f596" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/></svg>两单之间<span class="toplabel">订单与结算核对 · 粘贴版</span></div>
+    <div class="actions"><span class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 8 3v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="m8 12 3 3 5-6"/></svg>本机处理</span><button id="helpBtn" class="ghost">使用说明</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="between titlebar">
+    <div><div class="titlegroup"><h1>对账工作台</h1><span id="mode" class="demo">模拟数据</span></div><p class="muted" id="scope" aria-live="polite">按单号归集 · 金额单位为元</p></div>
+    <div class="actions">
+      <button class="stroke" id="exportBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>导出结果</button>
+      <button class="primary" id="loadBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg>导入两张表</button>
+    </div>
+  </div>
+  <section aria-label="核对概览"><div class="totals" id="totals"></div><div id="bar" class="summary"></div></section>
+  <section class="panel" aria-label="核对明细">
+    <div id="notice" class="statnote" hidden></div>
+    <div class="filters">
+      <div class="tabs" id="tabs" aria-label="查看分类"></div>
+      <div class="search">
+        <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="M15.3 15.3 21 21"/></svg><input type="search" id="query" placeholder="搜单号或流水号" aria-label="搜单号或流水号" autocomplete="off"></label>
+        <select id="order" aria-label="结果排序"><option value="rank">按差异类型</option><option value="abs">差额绝对值从高到低</option><option value="id">按单号排序</option></select>
+      </div>
+    </div>
+    <div class="tablebox"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+    <div class="footline"><span id="found" aria-live="polite"></span><div class="actions"><button id="prev" class="stroke">上一页</button><span id="page"></span><button id="next" class="stroke">下一页</button></div></div>
+  </section>
+</main>
+<footer class="wrap"><div class="between"><span class="footnotes">差额按实结减应结计算。负数表示实结较少，单边缺失按零计算。含问题行的整单暂不计入金额。</span><div class="actions"><button id="resetBtn" class="flatlink">还原示例</button><button id="wipeBtn" class="flatlink">清空本次数据</button></div></div></footer>
+<dialog id="importDialog" aria-labelledby="loadTitle"><section>
+  <div class="modalhead"><h2 id="loadTitle">导入订单与结算明细</h2><button class="close" data-close aria-label="关闭">×</button></div>
+  <p class="subnote">从 Excel 或 WPS 复制含标题的表格，分别粘贴到两边。每行一笔，退款用负数。请先统一币种和费用口径，删除合计行。内容只在本页处理。</p>
+  <div class="importers" id="importers"></div>
+  <div class="modalfoot"><p class="muted" role="status" id="loadMsg"></p><div class="actions"><button class="ghost" data-close>取消</button><button class="primary" id="run">开始核对</button></div></div>
+</section></dialog>
+<dialog id="helpDialog" class="help" aria-labelledby="helpTitle"><section>
+  <div class="modalhead"><h2 id="helpTitle">怎样核对两张表</h2><button class="close" data-close aria-label="关闭">×</button></div>
+  <p>本工具由 AI 辅助开发。默认页面使用模拟订单，可点开任意一行查看来源。实际数据只在当前页面内存中处理，不会上传，也不会保存到浏览器存储。</p>
+  <h3>1　对齐口径</h3><p>选择同一结算周期、币种和费用口径。例如都使用扣除退款、佣金后的人民币金额。先将平台服务费、优惠和退款等调整成带正负号的明细，一笔不要扣两次。工具不会自动推算费率。</p>
+  <h3>2　指定列名</h3><p>订单号和金额必选。若每行有唯一流水编号，请指定该列。同表同号的所有记录都会标为待查。若没有流水编号，同一订单下各行均会相加，无法识别重复导入。两表分开汇总后再比较，单号只去首尾空格，保留大小写和前导零。</p>
+  <h3>3　追溯差异</h3><p>实结少了 36 元，差额即 −36.00。单边缺失会单列，即使金额是零。若某行金额无效或流水重复，能定位的整单暂缓统计。未识别单号的行独立列在「问题行」，修正后须重新导入。差异是复核线索，无法证明款项遗漏。</p>
+  <h3>文件边界</h3><p>推荐新版桌面 Chrome 或 Edge。粘贴版直接读入剪贴的纯文本，不打开文件。单表最多 3 万行明细、240 列、35 万格。每次粘贴两段表格。只计算已粘贴的行。请使用文本单号和不超过两位小数的金额，公式需粘贴为值。金额不支持多币种、百分比、日期列和科学计数法。不要把表内合计行、货币符号列或筛选控件一起复制。</p>
+  <p>只处理必要字段，去掉姓名、地址和联系方式。关闭页面前导出需要留存的结果。不要打开来源不明的文件或主动启用宏。导出 CSV 时部分长单号、前导零和疑似公式文本会加英文单引号，防止被表格软件自动转换，回读前请核对。</p>
+  <button class="stroke" id="showDemo">试用模拟订单</button><button class="primary" data-close>知道了</button>
+</section></dialog>
+<dialog id="exportDialog" class="help" aria-labelledby="exportTitle"><section>
+  <div class="modalhead"><h2 id="exportTitle">导出本次核对结果</h2><button class="close" data-close aria-label="关闭">×</button></div>
+  <p id="exportMsg"></p><p>将 CSV 保存在你选择的设备上。文件含编号和金额，请妥善保管。疑似公式、超长编号、前导零会加英文单引号以保护原文。</p>
+  <div class="actions" style="margin-top:18px"><button class="primary" id="outGroups">全部订单</button><button class="stroke" style="margin:0" id="outView">当前筛选</button><button class="stroke" style="margin:0" id="outIssues">全部问题行</button></div>
+</section></dialog>
+<dialog id="confirmDialog" class="help" aria-labelledby="confirmTitle"><section><div class="modalhead"><h2 id="confirmTitle">清空本次核对？</h2><button class="close" data-close aria-label="取消">×</button></div><p>未导出的结果将丢失，原文件不受影响。</p><div class="actions" style="justify-content:flex-end;margin-top:15px"><button class="ghost" data-close>取消</button><button class="primary" id="confirm">继续</button></div></section></dialog>
+<script>
+'use strict';
+const LIMITS={file:12*1024*1024,rows:30000,cells:350000,cols:240,chars:6000000};
+const statusInfo={
+  review:['待查原表','同一订单有无法采用的明细或重复流水，先修正原表再核。'],
+  short:['少结','两表都有这笔单号，实结小于应结。核对退款、费用和跨日入账。'],
+  extra:['多结','两表都有这笔单号，实结大于应结。核对是否重复入账或有补款。'],
+  left:['仅订单','结算表没有这个单号。先确认结算周期、订单状态和单号格式。'],
+  right:['仅流水','订单表没有这个单号。先确认导出范围和单号是否一致。'],
+  ok:['一致','两表在当前口径下相等。请留意可能相互抵消的调整。']
+};
+const currency = new Intl.NumberFormat('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmt = n=> n===null?'—':currency.format(n/100);
+const signMoney=n=>n===null?'—':(n>0?'+':'')+fmt(n);
+const clean=x=>String(x??'').trim();
+function check(v,msg){if(!v)throw Error(msg)}
+function amount(v){
+  let a=clean(v).normalize('NFKC').replace(/−/g,'-');
+  if(a.startsWith('(')&&a.endsWith(')')) a='-'+a.slice(1,-1);
+  a=a.replace(/^[¥￥]\s*/,'').replace(/^([-+])[¥￥]\s*/,'$1');
+  check(/^[+-]?(?:\d{1,10}|\d{1,3}(?:,\d{3}){1,3})(?:\.\d{1,2})?$/.test(a),'金额缺失、精度或格式异常');
+  let [w,d='']=a.replace(/,/g,'').replace(/^[+-]/,'').split('.');
+  check(w.length<=10,'金额超出范围');
+  const n=Number(w)*100+Number(d.padEnd(2,'0'));
+  return n===0?0:a[0]==='-'?-n:n;
+}
+function keyOf(v){
+ const k=clean(v);
+ check(k,'缺少单号');
+ check(k.length<=100&&!/[\x00-\x1f\x7f\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/u.test(k),'编号过长或含隐藏字符');
+ check(!/^[+-]?\d+(?:\.\d*)?[eE][+-]?\d+$/.test(k),'编号是科学计数格式，请在源表用文本存储');
+ return k;
+}
+function csvRows(text,forced='auto'){
+ text=String(text).replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
+ check(text.length<=LIMITS.chars&&!text.includes('\0'),'内容过大或编码异常。请改用 UTF-8 文本或缩小文件。');
+ const first=(text.split('\n',12).find(v=>/[\t;,]/.test(v))||'').replace(/"(?:[^"]|"")*"/g,'');
+ const sep=forced==='auto'?(first.includes('\t')?'\t':first.split(';').length>first.split(',').length?';':','):forced;
+ const rows=[];let field='',row=[],inQ=false,ended=false,line=1,start=1,count=0;
+ function push(){row.push(field);field='';ended=false;check(++count<=LIMITS.cells&&row.length<=LIMITS.cols,'列数或单元格太多，请只保留必要的列。')}
+ function finish(){
+  push();
+  if(row.some(c=>clean(c)))rows.push({n:start,cells:row});
+  row=[];start=line+1;
+  check(rows.length<=LIMITS.rows+1,'每张表最多 30,000 行明细。');
+ }
+ for(let i=0;i<text.length;i++){
+  const ch=text[i];
+  if(inQ){
+   if(ch==='"'){if(text[i+1]==='"'){field+='"';i++}else{inQ=false;ended=true}}
+   else{field+=ch;if(ch==='\n')line++}continue;
+  }
+  if(ch===sep)push();
+  else if(ch==='\n'){finish();line++}
+  else if(ended){check(ch===' ','第 '+line+' 行引号后有无效字符，请检查分隔符。')}
+  else if(ch==='"'&&field==='')inQ=true;
+  else field+=ch;
+ }
+ check(!inQ,'第 '+start+' 行引号未闭合。');finish();
+ return rows;
+}
+function autoCols(row,side){
+ let h=Array.from(row.cells,x=>clean(x).toLowerCase().replace(/[\s（(][元￥¥][)）]?$/,'').replace(/[\s_-]/g,''));
+ const match=re=>h.findIndex(x=>re.test(x));
+ let key=match(/^(主|子|商家|商户|原|平台|交易|业务|电商|店铺)?订单(编号|号|id|编码)?$|^(关联单号|单号|orderid|orderno|id)$/);
+ let money=side===0?match(/^(应结|应收|订单净额|订单金额|应付|实付|预期|应结算)(金额|款|合计)?$/):match(/^(实结|实收|实结算|结算|入账|净收|收支|到账|实付|交易|发生)(金额|款|合计|净额|额)?$/);
+ if(money<0)money=match(/^(金额|净额|amount|payment|total|合计|价款)$/);
+ const serial=match(/^(结算|支付|交易|明细|业务|平台|退款)?(流水号|流水编号|流水id|明细号|唯一编号)$|^(serial|transactionid|lineid|流水单号)$/);
+ return {key,money,serial};
+}
+function reconcile(tables){
+ const groups=new Map(),errors=[],all=[],serials=[new Map(),new Map()];
+ let gross=0;
+ tables.forEach((t,s)=>{
+  let {rows,header,cols:{key,money,serial}}=t;
+  check(header>=0&&header<rows.length-1,'请选择含有明细的标题行。');
+  const used=[key,money];if(serial>=0)used.push(serial);
+  check(used.every(i=>Number.isInteger(i)&&i>=0&&i<rows[header].cells.length)&&new Set(used).size===used.length,'请分别指定单号、金额和可选的流水号列，不能重复。');
+  for(const row of rows.slice(header+1)){
+   const {n,cells}=row;
+   let id='',val=null,seq='',issues=[];
+   const bad=i=>row.bad?.[i];
+   try{check(!bad(key),bad(key));id=keyOf(cells[key]);check(!(row.numeric?.has(key)&&/^\d{16,}$/.test(id)),'Excel 长编号精度不可靠，请从源系统重新导出为文本')}catch(e){issues.push(e.message);if(!id||/\d{16}/.test(id))id=''}
+   try{check(!bad(money),bad(money));val=amount(cells[money])}catch(e){issues.push(e.message)}
+   if(serial>=0)try{check(!bad(serial),bad(serial));seq=keyOf(cells[serial]);check(!(row.numeric?.has(serial)&&/^\d{16,}$/.test(seq)),'Excel 长编号需用文本存储')}catch(e){issues.push('流水号异常（'+e.message+'）');seq=''}
+   if(row.strict&&cells.length!==rows[header].cells.length)issues.push('字段数与标题行不一致');
+   if(/^(总计|小计|合计|汇总|合計|total|subtotal)[:：]?$/i.test(id)) {issues.push('疑似合计行，请从源表移除');id=''}
+   const a={s,n,id,raw:clean(cells[key]),cash:clean(cells[money]),seq,issues,val};
+   all.push(a);
+   if(seq){
+    let p=serials[s].get(seq);
+    if(p){if(!p.issues.includes('重复流水号'))p.issues.push('重复流水号');issues.push('重复流水号')}
+    else serials[s].set(seq,a);
+   }
+   if(id){
+    if(!groups.has(id))groups.set(id,{id,rows:[[],[]],sum:[0,0],status:'',diff:null});
+    groups.get(id).rows[s].push(a);
+   }
+  }
+ });
+ let expected=0,paid=0,minus=0,plus=0,checked=0,counts=Object.fromEntries(Object.keys(statusInfo).map(x=>[x,0]));
+ for(const entry of all)if(entry.issues.length)errors.push(entry);
+ const items=[...groups.values()];
+ for(const group of items){
+  if(group.rows.some(z=>z.some(row=>row.issues.length))){group.status='review';group.sum=[null,null];}
+  else {
+   group.sum=group.rows.map(rows=>rows.reduce((v,row)=>{gross+=Math.abs(row.val);check(gross<900000000000000,'两表金额合计超出安全范围，请分批处理。');return v+row.val},0));
+   const [l,r]=group.sum;
+   group.diff=r-l;expected+=l;paid+=r;
+   checked++;
+   group.status=!group.rows[0].length?'right':!group.rows[1].length?'left':r>l?'extra':r<l?'short':'ok';
+   minus+=Math.max(0,l-r);plus+=Math.max(0,r-l);
+  }
+  counts[group.status]++;
+ }
+ const unkeyed=all.filter(r=>!r.id);
+ items.sort((a,b)=>Object.keys(statusInfo).indexOf(a.status)-Object.keys(statusInfo).indexOf(b.status)||Math.abs(b.diff)-Math.abs(a.diff));
+ return {items,errors,all,unkeyed,expected,paid,minus,plus,net:paid-expected,checked,counts,exceptions:items.length-counts.ok-counts.review};
+}
+function toCSV(rows){
+ function quote(v){
+  let t=String(v??'').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g,' ');
+  if(typeof v!=='number'&&/^(?:[\s\ufeff]*[=+@\-＝＋＠－]|\s*\d{12,}\s*$|0\d+)/u.test(t))t="'"+t;
+  return '"'+t.replace(/"/g,'""')+'"';
+ }
+ return '\ufeff'+rows.map(row=>row.map(quote).join(',')).join('\r\n');
+}
+function mock(){
+ const a=[['订单号','应结金额','明细号']],b=[['商户订单号','实结金额','流水号']];
+ const lines=[[420,420],[682.8,646.8],[109,109],[98.9,98.9],[258,null],[null,99.8],[329,339],[159,159],[864,864],[310,310],[245,245],[156,156],[99,99],[540,540],[418,418],[215,215],[168,168],[318,318],[900,900],[1299,1299],[376,376],[539,539],[86,86],[290,290]];
+ for(const [i,[x,y]] of lines.entries()){
+  const key='DH-06'+String(7200+i);
+  if(i===2){a.push([key,'79.00','D3-A'],[key,'30.00','D3-B']);b.push([key,'119.00','P3-A'],[key,'-10.00','P3-R']);continue}
+  if(x!=null)a.push([key,x.toFixed(2),'D'+(i+1)]);
+  if(y!=null)b.push([key,y.toFixed(2),'P'+(i+1)]);
+ }
+ b.push(['DH-067208','864.00','P9']);
+ return [a,b].map((matrix,s)=>({name:s?'平台结算 · 模拟':'店铺订单 · 模拟',rows:matrix.map((cells,i)=>({cells,n:i+1})),header:0,cols:autoCols({cells:matrix[0]},s)}));
+}
+if(typeof module!=='undefined'&&module.exports)module.exports={LIMITS,amount,keyOf,csvRows,autoCols,reconcile,mock,toCSV};
+
+'use strict';
+const $=id=>document.getElementById(id);
+const E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sheetTitle=['订单表','结算表'],moneyLabel=['应结金额','实结金额'];
+let result=null,mode='demo',current='diff',page=0,expanded=null,view=[],chosen=[null,null],edition=[0,0];
+const perPage=12;
+const wave='<svg class="wave" viewBox="0 0 130 137" fill="none" aria-hidden="true">'+Array.from({length:10},(_,i)=>'<path d="M'+(-5+i*6)+' 154 C 30 '+(58+7*i)+', 85 '+(160-10*i)+', 146 '+(i*6-28)+'" stroke="#ceefb4" stroke-width="1.4"/>').join('')+'</svg>';
+const icoWarn='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v8m0 2v2"/></svg>';
+function present(tables,type){
+ const r=tables?reconcile(tables):{items:[],errors:[],unkeyed:[],all:[],expected:0,paid:0,minus:0,plus:0,net:0,checked:0,exceptions:0,counts:{ok:0,review:0}};
+ result=r;mode=type;
+ $('mode').textContent=type==='demo'?'模拟数据':type==='real'?'本机数据':'等待导入';
+ $('mode').className=type==='demo'?'demo':'badge';
+ $('scope').textContent=tables?'订单 '+(tables[0].rows.length-tables[0].header-1)+' 行  /  结算 '+(tables[1].rows.length-tables[1].header-1)+' 行　按订单号核对 · 人民币元':'导入订单表和结算表，或选择下方的还原示例';
+ const metrics=[['净差额',signMoney(r.net),r.checked+' 单计入金额 · 实结减应结'],['应结总额',fmt(r.expected),'订单表归集金额'],['实结总额',fmt(r.paid),'结算及退款净额'],['待核差异',r.exceptions+' 单','少 '+fmt(r.minus)+'　多 '+fmt(r.plus)]];
+ $('totals').innerHTML=metrics.map(([title,num,sub],i)=>'<div class="metric"><label>'+title+'</label><strong>'+(!r.checked&&i<3?'—':num)+'</strong><small>'+sub+'</small>'+(!i?wave:'')+'</div>').join('');
+ const parts=[['一致',r.counts.ok,'#44846d'],['有差异',r.exceptions,'#df8464'],['待查原表',r.counts.review,'#e4bd57']];
+ $('bar').innerHTML='<span class="key" style="--c:#1c453a">共 <b>'+r.items.length+'</b> 单</span><div class="rail">'+parts.filter(t=>t[1]).map(([,n,c])=>'<span style="flex:'+n+';background:'+c+'"></span>').join('')+'</div>'+parts.map(([name,n,c])=>'<span class="key" style="--c:'+c+'">'+name+' <b>'+n+'</b></span>').join('');
+ const warnings=[];
+ if(r.unkeyed.length)warnings.push('有记录无法匹配，当前总额仅供排查');
+ if(r.errors.length)warnings.push(r.errors.length+' 行需要复核，'+r.counts.review+' 单暂不计入金额'+(r.unkeyed.length?'，另有 '+r.unkeyed.length+' 行无法确定单号':''));
+ if(tables&&tables.some(t=>t.cols.serial<0))warnings.push('未选流水号的表会按行累加，请先排除重复明细');
+ if(tables&&tables.some(t=>t.hidden))warnings.push('已包含隐藏行');
+ $('notice').hidden=!warnings.length;
+ $('notice').innerHTML=warnings.length?icoWarn+'<span>'+warnings.join('。')+'。</span>'+(r.errors.length?'<button id="seeProblems">查看问题行</button>':''):'';
+ if($('seeProblems'))$('seeProblems').onclick=()=>changeTab('errors');
+ $('query').value='';$('order').value='rank';$('exportBtn').disabled=!r.all.length;$('wipeBtn').disabled=!r.all.length;
+ changeTab(r.exceptions?'diff':r.errors.length?'errors':'all');
+}
+function changeTab(t){current=t;page=0;expanded=null;
+ const r=result;
+ $('tabs').innerHTML=[['diff','有差异',r.exceptions],['errors','问题行',r.errors.length],['ok','一致',r.counts.ok],['all','全部订单',r.items.length]].map(([key,text,count])=>'<button data-category="'+key+'" class="tab '+(key===t?'active':'')+'" aria-pressed="'+(key===t)+'">'+text+'<i>'+count+'</i></button>').join('');
+ $('order').disabled=current==='errors';render();
+}
+function groupDetail(g){
+ return '<tr><td colspan="7" class="inspect"><p><b>'+statusInfo[g.status][0]+'　</b>'+statusInfo[g.status][1]+'</p><div class="rawcols">'+g.rows.map((set,s)=>'<div><b>'+sheetTitle[s]+' · '+set.length+' 行</b><ul>'+(set.length?set.slice(0,200).map(row=>'<li><small>第 '+row.n+' 行</small><span>'+E(row.seq||'未选或缺少流水号')+'</span><strong>'+E(row.val===null?row.cash:fmt(row.val))+'</strong>'+(row.issues.length?'<span class="bad">'+E(row.issues.join('，'))+'</span>':'')+'</li>').join(''):'<li>没有匹配记录</li>')+'</ul>'+(set.length>200?'<small>仅预览前 200 行，请查阅原表。</small>':'')+'</div>').join('')+'</div></td></tr>';
+}
+function render(){
+ const isError=current==='errors',q=clean($('query').value).toLowerCase();
+ const hit=x=>String(x||'').toLowerCase().includes(q);
+ if(isError)view=result.errors.filter(a=>hit(a.raw)||hit(a.seq));
+ else{
+  view=result.items.filter(a=>(current==='all'||(current==='diff'?!['ok','review'].includes(a.status):a.status==='ok'))&&(!q||hit(a.id)||a.rows.some(arr=>arr.some(e=>hit(e.seq)))));
+  if($('order').value==='id')view.sort((a,b)=>a.id.localeCompare(b.id));
+  if($('order').value==='abs')view.sort((a,b)=>Math.abs(b.diff??0)-Math.abs(a.diff??0));
+ }
+ const pages=Math.max(1,Math.ceil(view.length/perPage));page=Math.min(pages-1,page);
+ const heads=isError?['来源','原行号','订单号','流水号','原始金额','待查原因']:['订单号','核对结果','应结金额','实结金额','差额','明细行数¹','追溯'];
+ $('thead').innerHTML='<tr>'+heads.map((v,i)=>'<th'+((!isError&&[2,3,4,6].includes(i))?' class="num"':'')+'>'+v+'</th>').join('')+'</tr>';
+ $('tbody').innerHTML=view.slice(page*perPage,page*perPage+perPage).map((a,i)=>{
+  if(isError)return '<tr><td>'+sheetTitle[a.s]+'</td><td>'+a.n+'</td><td class="id" title="'+E(a.raw)+'">'+E(a.raw||'—')+'</td><td>'+E(a.seq||'—')+'</td><td>'+E(a.cash||'—')+'</td><td class="bad" style="text-align:left">'+E(a.issues.join('、'))+'</td></tr>';
+  const isOpen=expanded===a.id;
+  return '<tr class="mainrow '+(isOpen?'selected':'')+'" data-pos="'+(page*perPage+i)+'"><td class="id" title="'+E(a.id)+'">'+E(a.id)+'</td><td><span class="pill '+a.status+'">'+statusInfo[a.status][0]+'</span></td>'+
+  a.sum.map((v,k)=>'<td class="num '+(!a.rows[k].length?'dash':'')+'">'+(!a.rows[k].length?'—':fmt(v))+'</td>').join('')+
+  '<td class="num '+(a.diff<0?'negative':a.diff>0?'positive':'')+'"><strong>'+signMoney(a.diff)+'</strong></td><td>'+a.rows[0].length+'　<span class="dash">/</span>　'+a.rows[1].length+'</td><td><button class="more" aria-expanded="'+isOpen+'" aria-label="'+(isOpen?'收起':'详情')+' '+E(a.id)+'">'+(isOpen?'收起':'详情')+'<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" class="'+(isOpen?'up':'')+'"><path d="m6 4 5 5-5 5"/></svg></button></td></tr>'+(isOpen?groupDetail(a):'');
+ }).join('')||'<tr><td class="empty" colspan="'+heads.length+'">'+(q?'没有匹配记录，请修改查询。':mode==='empty'?'尚无数据。选择「导入两张表」开始核对。':isError?'未发现格式或流水编号问题。':'当前分类没有记录。')+'</td></tr>';
+ $('found').textContent='共 '+view.length+(isError?' 行问题记录':' 单　 ¹ 订单行数 / 结算行数');
+ $('prev').disabled=page<=0;$('next').disabled=page>=pages-1;$('page').textContent=(page+1)+' / '+pages;
+}
+$('tabs').onclick=e=>{const btn=e.target.closest('[data-category]');if(btn)changeTab(btn.dataset.category)};
+$('query').oninput=$('order').onchange=()=>{expanded=null;page=0;render()};
+$('tbody').onclick=e=>{
+ const row=e.target.closest('tr[data-pos]');if(!row)return;
+ const name=view[+row.dataset.pos].id;
+ expanded=expanded===name?null:name;render();if(e.target.closest('button'))$('tbody').querySelector('[data-pos="'+row.dataset.pos+'"] .more')?.focus({preventScroll:true});
+};
+for(const [id,d] of [['prev',-1],['next',1]])$(id).onclick=()=>{page+=d;expanded=null;render()};
+function download(title,rows){
+ const url=URL.createObjectURL(new Blob([toCSV(rows)],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='两单之间-'+(mode==='demo'?'模拟-':'')+title+'.csv';document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),2500);
+}
+function toReport(list,issues){
+ if(issues)return [['来源','原表行号','订单号原文','流水号','原始金额文本','待查原因'],...list.map(r=>[sheetTitle[r.s],r.n,r.raw,r.seq,r.cash,r.issues.join('，')])];
+ const moneyCell=v=>v===null?'':v/100;
+ return [['订单号','核对结果','应结金额（元）','实结金额（元）','实结减应结（元）','订单明细数','结算明细数','计入汇总','订单表行号','结算表行号'],...list.map(g=>[g.id,statusInfo[g.status][0],...g.sum.map((n,s)=>g.rows[s].length?moneyCell(n):''),moneyCell(g.diff),g.rows[0].length,g.rows[1].length,g.status==='review'?'否':'是',...g.rows.map(rr=>rr.map(r=>r.n).join(' / '))])];
+}
+$('exportBtn').onclick=()=>{
+ $('exportMsg').textContent=(mode==='demo'?'仅为模拟数据。':'')+'全部 '+result.items.length+' 单，当前筛选 '+view.length+(current==='errors'?' 行。':' 单。')+'另有 '+result.errors.length+' 行原表记录需要复核，问题行请单独导出。';
+ $('outView').disabled=!view.length;$('outIssues').disabled=!result.errors.length;$('outGroups').disabled=!result.items.length;
+ $('exportDialog').showModal();
+};
+$('outGroups').onclick=()=>download('全部订单',toReport(result.items,false));
+$('outView').onclick=()=>download('筛选结果',toReport(view,current==='errors'));
+$('outIssues').onclick=()=>download('问题行',toReport(result.errors,true));
+$('helpBtn').onclick=()=>$('helpDialog').showModal();
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+function reset(useExample){
+ const next=()=>present(useExample?mock():null,useExample?'demo':'empty');
+ if(mode==='real'){
+  $('confirmTitle').textContent=useExample?'改用模拟订单？':'清空本次核对？';
+  $('confirm').onclick=()=>{$('confirmDialog').close();next()};$('confirmDialog').showModal();
+ }else next();
+}
+$('showDemo').onclick=()=>{$('helpDialog').close();reset(true)};
+$('resetBtn').onclick=()=>reset(true);$('wipeBtn').onclick=()=>reset(false);
+'use strict';
+function syncRun(){
+ const ready=chosen.every(t=>t&&t.rows.length>t.header+1&&t.cols.key>=0&&t.cols.money>=0);
+ $('run').disabled=!ready;
+ const same=chosen[0]&&chosen[1]&&chosen[0].rows.length===chosen[1].rows.length&&chosen[0].rows.every((r,i)=>r.cells.join('\t')===chosen[1].rows[i].cells.join('\t'));
+ $('loadMsg').textContent=same?'两张表内容完全相同，请检查是否选错。':ready?'请核对列名和首条数据。开始后会替换当前结果。':'两边分别粘贴数据，再指定单号和金额列。';
+}
+function setIssue(s,msg){
+ chosen[s]=null;$('fields'+s).innerHTML='';$('source'+s).textContent=msg;
+ $('source'+s).className=msg?'bad':'';syncRun();
+}
+const option=(v,text,s=false)=>'<option value="'+v+'"'+(s?' selected':'')+'>'+E(text)+'</option>';
+const field=(text,attr,html)=>'<label>'+text+'<select '+attr+'>'+html+'</select></label>';
+function showMapping(s,auto=true){
+ const t=chosen[s];if(!t)return;
+ const {rows,header,hidden}=t;
+ if(auto)t.cols=autoCols(rows[header],s);
+ const {key,money,serial}=t.cols;
+ $('source'+s).className='';$('source'+s).textContent=t.name+' · '+(rows.length-header-1)+' 行明细'+(hidden?'（含隐藏行）':'');
+ const options=(value,allowBlank)=>option(-1,allowBlank?'不检查重复流水':'选择列',value===-1)+Array.from(rows[header].cells,(name,i)=>option(i,(i+1)+' · '+(clean(name).slice(0,55)||'未命名列'),i===value)).join('');
+ const preview=rows[header+1]?.cells||[];
+ $('fields'+s).innerHTML=field('标题行','data-set="head"',rows.slice(0,Math.min(30,rows.length-1)).map((o,i)=>option(i,'第 '+o.n+' 行 · '+o.cells.slice(0,4).join(' / ').slice(0,50),i===header)).join(''))+
+ field('订单号','data-set="key"',options(key,false))+field(moneyLabel[s],'data-set="money"',options(money,false))+
+ field('唯一流水号','data-set="serial"',options(serial,true))+
+ '<samp>首行预览　'+E(clean(preview[key])||'？')+'　/　'+E(clean(preview[money])||'？')+'</samp>';
+ syncRun();
+}
+function setRows(s,source){
+ check(source.rows.length>1,'至少需要标题和一行有效数据。');
+ const h=source.rows.slice(0,Math.min(30,source.rows.length-1)).findIndex(r=>{let b=autoCols(r,s);return b.key>=0&&b.money>=0});
+ chosen[s]={...source,header:Math.max(h,0)};showMapping(s);
+}
+function textRows(s,text,name){
+ const rows=csvRows(text);
+ for(const r of rows)r.strict=true;
+ setRows(s,{rows,name});
+}
+function buildImport(){
+ $('importers').innerHTML=sheetTitle.map((v,s)=>'<div class="importer" id="imp'+s+'"><div class="cardhead"><h3>'+(s?'B　':'A　')+v+'</h3></div><textarea autocomplete="off" spellcheck="false" id="paste'+s+'" aria-label="粘贴'+v+'" placeholder="在这里粘贴表格&#10;&#10;订单号　'+moneyLabel[s]+'　流水号"></textarea><p id="source'+s+'" aria-live="polite"></p><div class="fieldlist" id="fields'+s+'"></div></div>').join('');
+ for(let s=0;s<2;s++){
+  const p=$('paste'+s);
+  p.oninput=()=>{++edition[s];if(!clean(p.value)){setIssue(s,'');return}try{textRows(s,p.value,'已粘贴')}catch(e){setIssue(s,e.message)}};
+  $('fields'+s).onchange=e=>{
+   const key=e.target.dataset.set,index=Number(e.target.value),t=chosen[s];if(!t)return;
+if(key==='head'){t.header=index;showMapping(s)}
+   else {t.cols[key]=index;showMapping(s,false)}
+  };
+ }
+ syncRun();
+}
+$('importDialog').addEventListener('close',()=>{chosen=[null,null];edition=edition.map(n=>n+1);$('importers').replaceChildren();$('loadMsg').textContent=''});
+$('loadBtn').onclick=()=>{buildImport();$('importDialog').showModal()};
+$('run').onclick=()=>{
+ try{present(chosen,'real');$('importDialog').close()}catch(e){$('loadMsg').textContent=e.message}
+};
+
+present(mock(),'demo');
+
+</script>
+</body>
+</html>
