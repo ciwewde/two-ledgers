@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="610" viewBox="0 0 1080 610" role="img" aria-labelledby="title desc">
+<title id="title">两单之间 · 店铺模拟对账结果</title>
+<desc id="desc">共 24 单。19 单金额一致，4 单金额有差异，1 单因重复流水暂不计入。净差额为负 184.20 元。</desc>
+<g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1080" height="610" rx="22" fill="#f4f6f2"/>
+<rect x="12" y="12" width="1056" height="586" rx="16" fill="#ffffff"/>
+<text x="48" y="66" font-size="32" text-anchor="start" font-weight="700" fill="#173731">四笔差异，逐笔查回原表</text>
+<text x="1032" y="64" font-size="21" text-anchor="end" font-weight="400" fill="#507369">模拟数据  /  单位为元</text>
+<rect x="44" y="97" width="992" height="120" rx="15" fill="#0e483e"/>
+<text x="72" y="139" font-size="21" text-anchor="start" font-weight="400" fill="#c5e0da">已核对</text>
+<text x="72" y="190" font-size="36" text-anchor="start" font-weight="700" fill="#fff">23 单</text>
+<rect x="292" y="120" width="1" height="74" rx="0" fill="#56827b"/>
+<text x="320" y="139" font-size="21" text-anchor="start" font-weight="400" fill="#c5e0da">应结金额</text>
+<text x="320" y="190" font-size="36" text-anchor="start" font-weight="700" fill="#fff">8,015.70</text>
+<rect x="540" y="120" width="1" height="74" rx="0" fill="#56827b"/>
+<text x="568" y="139" font-size="21" text-anchor="start" font-weight="400" fill="#c5e0da">实结金额</text>
+<text x="568" y="190" font-size="36" text-anchor="start" font-weight="700" fill="#fff">7,831.50</text>
+<rect x="788" y="120" width="1" height="74" rx="0" fill="#56827b"/>
+<text x="816" y="139" font-size="21" text-anchor="start" font-weight="400" fill="#c5e0da">净差额</text>
+<text x="816" y="190" font-size="36" text-anchor="start" font-weight="700" fill="#dbfb88">−184.20</text>
+<text x="52" y="268" font-size="21" text-anchor="start" font-weight="400" fill="#507369">订单号</text>
+<text x="345" y="268" font-size="21" text-anchor="middle" font-weight="400" fill="#507369">状态</text>
+<text x="584" y="268" font-size="21" text-anchor="end" font-weight="400" fill="#507369">应结</text>
+<text x="807" y="268" font-size="21" text-anchor="end" font-weight="400" fill="#507369">实结</text>
+<text x="1027" y="268" font-size="21" text-anchor="end" font-weight="400" fill="#507369">差额</text>
+<rect x="46" y="287" width="988" height="1" rx="0" fill="#dce8e1"/>
+<text x="52" y="329" font-size="23" text-anchor="start" font-weight="500" fill="#173731">DH-067201</text>
+<rect x="297" y="301" width="96" height="38" rx="9" fill="#fff1e9"/>
+<text x="345" y="328" font-size="20" text-anchor="middle" font-weight="700" fill="#ad3c1b">少结</text>
+<text x="584" y="329" font-size="24" text-anchor="end" font-weight="400" fill="#173731">682.80</text>
+<text x="807" y="329" font-size="24" text-anchor="end" font-weight="400" fill="#173731">646.80</text>
+<text x="1027" y="329" font-size="24" text-anchor="end" font-weight="700" fill="#ad3c1b">−36.00</text>
+<rect x="46" y="349" width="988" height="1" rx="0" fill="#dce8e1"/>
+<text x="52" y="391" font-size="23" text-anchor="start" font-weight="500" fill="#173731">DH-067206</text>
+<rect x="297" y="363" width="96" height="38" rx="9" fill="#f1ecfd"/>
+<text x="345" y="390" font-size="20" text-anchor="middle" font-weight="700" fill="#644895">多结</text>
+<text x="584" y="391" font-size="24" text-anchor="end" font-weight="400" fill="#173731">329.00</text>
+<text x="807" y="391" font-size="24" text-anchor="end" font-weight="400" fill="#173731">339.00</text>
+<text x="1027" y="391" font-size="24" text-anchor="end" font-weight="700" fill="#644895">+10.00</text>
+<rect x="46" y="411" width="988" height="1" rx="0" fill="#dce8e1"/>
+<text x="52" y="453" font-size="23" text-anchor="start" font-weight="500" fill="#173731">DH-067204</text>
+<rect x="297" y="425" width="96" height="38" rx="9" fill="#ecf3fa"/>
+<text x="345" y="452" font-size="20" text-anchor="middle" font-weight="700" fill="#385f80">仅订单</text>
+<text x="584" y="453" font-size="24" text-anchor="end" font-weight="400" fill="#173731">258.00</text>
+<text x="807" y="453" font-size="24" text-anchor="end" font-weight="400" fill="#173731">—</text>
+<text x="1027" y="453" font-size="24" text-anchor="end" font-weight="700" fill="#385f80">−258.00</text>
+<rect x="46" y="473" width="988" height="1" rx="0" fill="#dce8e1"/>
+<text x="52" y="515" font-size="23" text-anchor="start" font-weight="500" fill="#173731">DH-067205</text>
+<rect x="297" y="487" width="96" height="38" rx="9" fill="#ecf3fa"/>
+<text x="345" y="514" font-size="20" text-anchor="middle" font-weight="700" fill="#385f80">仅流水</text>
+<text x="584" y="515" font-size="24" text-anchor="end" font-weight="400" fill="#173731">—</text>
+<text x="807" y="515" font-size="24" text-anchor="end" font-weight="400" fill="#173731">99.80</text>
+<text x="1027" y="515" font-size="24" text-anchor="end" font-weight="700" fill="#385f80">+99.80</text>
+<rect x="45" y="543" width="990" height="1" rx="0" fill="#dce8e1"/>
+<text x="51" y="577" font-size="20" text-anchor="start" font-weight="400" fill="#49675f">共 24 单，其中 19 单金额一致。另 1 单的流水号 P9 重复，单独列出，暂不计入。</text>
+</g>
+</svg>
